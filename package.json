@@ -1,0 +1,81 @@
+{
+  "name": "pi-pstack",
+  "version": "0.1.0",
+  "description": "Native Pi port of poteto/pstack's rigorous agent workflows and principles",
+  "license": "MIT",
+  "type": "module",
+  "author": "pi-pstack contributors; upstream pstack by Lauren Tan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gbozee/pi-pstack.git"
+  },
+  "homepage": "https://github.com/gbozee/pi-pstack#readme",
+  "bugs": {
+    "url": "https://github.com/gbozee/pi-pstack/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pstack",
+    "poteto-mode",
+    "skills",
+    "subagents"
+  ],
+  "files": [
+    "agents/",
+    "extensions/",
+    "skills/",
+    "src/",
+    "scripts/",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "UPSTREAM.md",
+    "upstream-manifest.json"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "subagents": {
+      "agents": [
+        "./agents"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "audit:upstream": "node scripts/audit-upstream.mjs",
+    "validate:static": "node scripts/validate-static.mjs",
+    "pack:smoke": "node scripts/pack-smoke.mjs",
+    "load:smoke": "node scripts/extension-load-smoke.mjs",
+    "verify": "npm run audit:upstream && npm run validate:static && npm test && npm run typecheck && npm run load:smoke && npm run pack:smoke"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "pi-subagents": ">=0.45.0",
+    "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "pi-subagents": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "0.84.4",
+    "@earendil-works/pi-coding-agent": "0.84.4",
+    "@types/node": "24.13.3",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
